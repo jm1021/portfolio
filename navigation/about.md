@@ -7,7 +7,7 @@ comments: true
 
 ## As a conversation Starter xxxx
 
-Here are some place I lived. 
+Here are some place I lived. xxx
 
 <comment>
 Flags are made using Wikipedia images
