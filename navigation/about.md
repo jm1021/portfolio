@@ -5,7 +5,7 @@ permalink: /about/
 comments: true
 ---
 
-## As a conversation Starter yyyyyyy
+## As a conversation Starter
 
 Here are some place I lived. xxx
 
