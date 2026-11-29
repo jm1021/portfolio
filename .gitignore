@@ -46,7 +46,13 @@ _docx/~$*
 *.tmp
 
 # Project distributions (auto-generated from _projects/ source)
-_includes/projects/
+/_projects/*/*/Makefile
+/.project-distribution-cache/
+/_includes/projects/
+/_data/projects/
+/_plugins/projects/
+/_layouts/projects/
+/navigation/projects/
 _notebooks/projects/
 _posts/projects/
 _sass/projects/
@@ -63,6 +69,40 @@ _projects/*/*/Makefile
 
 # Project pages (deployed from _projects/ at build time to _posts/)
 _posts/projects/
+# Blogs, Profile, and Login publish these shared paths.
+/_includes/blog-catalog.html
+/_includes/blog-reader.html
+/_includes/lesson-submission-form.html
+/_includes/post_list_image_card.html
+/_layouts/blogs.html
+/_layouts/blog-reader.html
+/_layouts/lessonbase.html
+/_layouts/lessonbasecapture.html
+/_layouts/notebook.html
+/_layouts/post.html
+/assets/js/lesson-completion.js
+/assets/js/lesson-completion-bigsix.js
+/assets/js/lessonbase.js
+/assets/js/lessonbasecapture.js
+/assets/js/blogs/
+/_sass/open-coding/blogs.scss
+/_sass/open-coding/lesson-player.scss
+/_includes/profile-ai-connections.html
+/_includes/profile-gist-connection.html
+/_layouts/profile.html
+/_sass/open-coding/profile-gist-connection.scss
+/assets/js/profile/
+/navigation/authentication/profile.md
+/navigation/authentication/profile-v2.md
+/navigation/authentication/login.md
+/navigation/authentication/logout.md
+/navigation/authentication/guestlogin.md
+/navigation/signup.md
+/assets/js/api/logout.js
+/assets/js/api/passwordRules.js
+/assets/js/api/passwordFields.js
+/assets/js/api/reverify.js
+/assets/js/login/
 
 # Post generations
 _posts/**/*_csh.md
@@ -82,6 +122,4 @@ _notebooks/**/*_content.md
 
 # remove all the .scss cache files
 *.scssc
-
-# Claude Code session artifacts
-.claude/
+.notebook-conversion-cache/

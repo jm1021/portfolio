@@ -2,8 +2,22 @@
 layout: post
 title: About
 permalink: /about/
-comments: true
+gallery_images:
+  - missionary.jpg
+  - john_tamara.jpg
+  - tamara_fam.jpg
+  - surf.jpg
+  - john_lora.jpg
+  - lora_fam.jpg
+  - lora_fam2.jpg
+  - pj_party.jpg
+  - trent_family.png
+  - claire.jpg
+  - grandkids.jpg
+  - farm.jpg
 ---
+
+<!-- markdownlint-disable MD033 -->
 
 ## As a conversation Starter
 
@@ -13,43 +27,8 @@ Here are some place I lived. xxx
 Flags are made using Wikipedia images
 </comment>
 
-<style>
-    /* Style looks pretty compact, 
-       - grid-container and grid-item are referenced the code 
-    */
-    .grid-container {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /* Dynamic columns */
-        gap: 10px;
-    }
-    .grid-item {
-        text-align: center;
-    }
-    .grid-item img {
-        width: 100%;
-        height: 100px; /* Fixed height for uniformity */
-        object-fit: contain; /* Ensure the image fits within the fixed height */
-    }
-    .grid-item p {
-        margin: 5px 0; /* Add some margin for spacing */
-    }
-
-    .image-gallery {
-        display: flex;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        gap: 10px;
-        }
-
-    .image-gallery img {
-        max-height: 150px;
-        object-fit: cover;
-        border-radius: 5px;
-    }
-</style>
-
-<!-- This grid_container class is used by CSS styling and the id is used by JavaScript connection -->
-<div class="grid-container" id="grid_container">
+<!-- The OCS grid grammar styles the container; JavaScript uses its id to add locations. -->
+<div class="ocs__grid ocs__grid--card" id="grid_container">
     <!-- content will be added here by JavaScript -->
 </div>
 
@@ -66,16 +45,16 @@ Flags are made using Wikipedia images
         {"flag": "e/ef/Flag_of_Hawaii.svg", "greeting": "Aloha", "description": "Hawaii - 2 years"},
     ];
 
-    // 3a. Consider how to update style count for size of container
-    // The grid-template-columns has been defined as dynamic with auto-fill and minmax
+    // 3a. The OCS card grid adjusts its columns to the available space.
 
     // 3b. Build grid items inside of our container for each row of data
     for (const location of living_in_the_world) {
-        // Create a "div" with "class grid-item" for each row
+        // Create a grid cell for each location
         var gridItem = document.createElement("div");
-        gridItem.className = "grid-item";  // This class name connects the gridItem to the CSS style elements
+        gridItem.className = "ocs__grid-cell";
         // Add "img" HTML tag for the flag
         var img = document.createElement("img");
+        img.className = "ocs__image-frame ocs__image-frame--thumbnail";
         img.src = http_source + location.flag; // concatenate the source and flag
         img.alt = location.flag + " Flag"; // add alt text for accessibility
 
@@ -120,19 +99,20 @@ Everything for me, as for many others, revolves around family and faith.
 - Checkout out my gallery of pics, as it has some of my family, fun, culture and faith memories.
 
 <comment>
-Gallery of Pics, scroll to the right for more ...
+Gallery of Pics
 </comment>
-<div class="image-gallery">
-  <img src="{{site.baseurl}}/images/about/missionary.jpg" alt="Image 1">
-  <img src="{{site.baseurl}}/images/about/john_tamara.jpg" alt="Image 2">
-  <img src="{{site.baseurl}}/images/about/tamara_fam.jpg" alt="Image 3">
-  <img src="{{site.baseurl}}/images/about/surf.jpg" alt="Image 4">
-  <img src="{{site.baseurl}}/images/about/john_lora.jpg" alt="Image 5">
-  <img src="{{site.baseurl}}/images/about/lora_fam.jpg" alt="Image 6">
-  <img src="{{site.baseurl}}/images/about/lora_fam2.jpg" alt="Image 7">
-  <img src="{{site.baseurl}}/images/about/pj_party.jpg" alt="Image 8">
-  <img src="{{site.baseurl}}/images/about/trent_family.png" alt="Image 9">
-  <img src="{{site.baseurl}}/images/about/claire.jpg" alt="Image 10">
-  <img src="{{site.baseurl}}/images/about/grandkids.jpg" alt="Image 11">
-  <img src="{{site.baseurl}}/images/about/farm.jpg" alt="Image 12">
+{% comment %}
+Assign the one-per-line front matter list for the gallery iteration.
+{% endcomment %}
+{% assign gallery_images = page.gallery_images %}
+<div class="ocs__grid ocs__grid--gallery">
+  {% comment %}
+  Render one OCS thumbnail for each filename in the list.{% endcomment %}
+  {% for image in gallery_images %}
+  <div class="ocs__grid-cell">
+    <div class="ocs__image-frame ocs__image-frame--cover ocs__image-frame--thumbnail">
+      <img src="{{site.baseurl}}/images/about/{{image}}" alt="Image {{forloop.index}}">
+    </div>
+  </div>
+  {% endfor %}
 </div>

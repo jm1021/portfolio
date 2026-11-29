@@ -7,10 +7,12 @@
     <body>
         {%- include themes/minima/header.html -%}
 
+        {% if page.page_viewer %}{% include page-viewer.html viewer=page.page_viewer %}{% endif %}
+        {% for viewer in page.page_viewers %}{% include page-viewer.html viewer=viewer %}{% endfor %}
+
         {% if page.microblog %}
           <div class="micro-actions-wrapper">
             {% include microblog_foundation.html %}
-            {% include inbox_foundation.html %}
           </div>
         {% endif %}
 
@@ -22,7 +24,7 @@
           {% include admin_foundation.html %}
         {% endif %}
 
-        <main class="page-content" aria-label="Content">
+        <main class="page-content{% if page.url contains '/capstone/' or page.permalink contains '/capstone/' or page.categories contains 'Capstone' or page.full_width %} capstone-page{% endif %}" aria-label="Content">
             <div class="wrapper">
                                 <div class="opencs_root">
                                     {{ content }}
