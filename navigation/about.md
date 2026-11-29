@@ -21,7 +21,7 @@ gallery_images:
 
 ## As a conversation Starter
 
-Here are some place I lived. xxx
+Here are some place I lived.
 
 <comment>
 Flags are made using Wikipedia images
