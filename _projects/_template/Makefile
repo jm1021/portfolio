@@ -125,36 +125,6 @@ convert-single:
 	@(cd $(WORKSPACE_ROOT) && $(PYTHON) scripts/convert_notebooks.py "$(abspath $(NOTEBOOK_FILE))" \
 		--jobs 1 --index-date "$(DATE_OF_CREATION)" --navigation-date "$(NAVIGATION_DATE)" $(CONVERT_FLAGS))
 
-# Copy and convert every notebook in the optional notebooks directory
-notebooks:
-	@if [ -d "$(NOTEBOOK_SOURCE)" ]; then \
-		mkdir -p $(NOTEBOOK_DEST); \
-		for notebook in $(NOTEBOOKS); do \
-			cp "$$notebook" "$(NOTEBOOK_DEST)/$$(basename "$$notebook")"; \
-		done; \
-	fi
-
-convert: notebooks
-	@for notebook in $(NOTEBOOKS); do \
-		filename=$$(basename "$$notebook"); \
-		cd $(WORKSPACE_ROOT) && $(PYTHON) scripts/convert_notebooks.py "_notebooks/projects/$(PROJECT_NAME)/$$filename" >/dev/null || exit 1; \
-	done
-
-# Copy and convert every notebook in the optional notebooks directory
-notebooks:
-	@if [ -d "$(NOTEBOOK_SOURCE)" ]; then \
-		mkdir -p $(NOTEBOOK_DEST); \
-		for notebook in $(NOTEBOOKS); do \
-			cp "$$notebook" "$(NOTEBOOK_DEST)/$$(basename "$$notebook")"; \
-		done; \
-	fi
-
-convert: notebooks
-	@for notebook in $(NOTEBOOKS); do \
-		filename=$$(basename "$$notebook"); \
-		cd $(WORKSPACE_ROOT) && $(PYTHON) scripts/convert_notebooks.py "_notebooks/projects/$(PROJECT_NAME)/$$filename" >/dev/null || exit 1; \
-	done
-
 ###########################################
 # Clean Target
 ###########################################
